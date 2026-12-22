@@ -1,5 +1,5 @@
 // random quotes API
-// quote(id TEXT, category TEXT, author TEXT, quote TEXT)
+// quote(id TEXT, category TEXT, author TEXT, content TEXT)
 package handlers
 
 import (
@@ -23,7 +23,7 @@ type Quote struct {
 	Id string `json:"id"`
 	Category string `json:"category"`
 	Author string `json:"author"`
-	Quote string `json:"quote"`
+	Content string `json:"content"`
 }
 
 // read from database

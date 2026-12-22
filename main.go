@@ -3,8 +3,11 @@ package main
 import (
 	"context"
 	"database/sql"
+	"embed"
 	"fmt"
-	"net/http"
+	"html/template"
+	"io"
+	"os"
 	"time"
 	
 	"main/handlers"
@@ -13,16 +16,28 @@ import (
 	"github.com/labstack/echo/v5"
 )
 
+//go:embed web
+var webFiles embed.FS
+
+type Template struct { templates *template.Template }
+
+// render HTML from template
+func (t *Template) Render(c *echo.Context, w io.Writer, name string, data any) error {
+	return t.templates.ExecuteTemplate(w, name, data)
+}
+
 // register routes into echo
 func registerRoutes(db *sql.DB, e *echo.Echo) {
 	// handlers
+	webHandler := handlers.WebHandlerNew()
 	quoteHandler := handlers.QuoteHandlerNew(db)
-	
-	e.GET("/", func(c *echo.Context) error {
-		return c.String(http.StatusOK, "haiii!")
-	})
-	
-	e.GET("/quotes", quoteHandler.QuotesGet)
+
+	// HTML routes
+	e.GET("/", webHandler.RenderIndex)
+
+	// API routes
+	api := e.Group("/api")
+	api.GET("/quotes", quoteHandler.QuotesGet)
 }
 
 // initialisate database
@@ -54,8 +69,11 @@ func main() {
 	}
 
 	// init echo
+	renderer := &Template{ templates: template.Must(template.ParseFS(os.DirFS("web"), "*.html"))}
+	
 	e := echo.New()
 	e.IPExtractor = echo.ExtractIPFromRealIPHeader()
+	e.Renderer = renderer
 	echoConfig := echo.StartConfig{
 		HideBanner: true,
 		HidePort: true,

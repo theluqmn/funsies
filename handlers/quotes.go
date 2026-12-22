@@ -27,7 +27,7 @@ type Quote struct {
 	Content string `json:"content"`
 }
 
-// read from database
+// get quotes from the database
 func getQuote(db *sql.DB, id string, category string, amount int) ([]Quote, error) {
 	var conditions []string
 	var args []any

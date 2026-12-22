@@ -36,6 +36,7 @@ func registerRoutes(db *sql.DB, e *echo.Echo) {
 	e.GET("/", webHandler.RenderIndex)
 
 	// API routes
+	e.Static("/assets", "assets")
 	api := e.Group("/api")
 	api.GET("/quotes", quoteHandler.QuotesGet)
 }
@@ -69,7 +70,7 @@ func main() {
 	}
 
 	// init echo
-	renderer := &Template{ templates: template.Must(template.ParseFS(os.DirFS("web"), "*.html"))}
+	renderer := &Template{ templates: template.Must(template.ParseFS(os.DirFS("web"), "*.html", "*/*.html"))}
 	
 	e := echo.New()
 	e.IPExtractor = echo.ExtractIPFromRealIPHeader()

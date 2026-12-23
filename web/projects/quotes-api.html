@@ -1,0 +1,42 @@
+{{define "quotes-api"}}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Quotes API - Luqman's Funsies</title>
+        {{template "_head" .}}
+    </head>
+    
+    <body class="bg-[rgb(249,250,251)] font-sans text-white">
+        {{template "_header" .}}
+        
+        <main class="flex flex-col gap-16 w-1/2 mx-auto p-2 font-sans">
+            <div class="pt-16 w-full flex flex-col gap-4">
+                <h1 class="text-7xl text-[rgb(55,65,81)] font-semibold">Quotes API</h1>
+                <p class="text-2xl text-[rgb(62,71,87)]">
+                    An API for random quotes on innovation, leadership, etc. from my own personal collection.
+                    Optionally, you can add
+                    <span class="bg-[rgb(55,65,81)] text-[rgb(249,250,251)]">?amount=[int]</span>
+                    to limit how many quotes you want to get instead of receiving all. The order is random.
+                </p>
+
+                <div class="p-2 flex flex-row justify-between
+                bg-[rgb(55,65,81)] rounded-md">
+                    <p class="p-2 text-[rgb(249,250,251)] text-2xl">https://theluqmn.hackclub.app/funsies/api/quotes</p>
+                    <p class="p-2 text-2xl rounded-md
+                    bg-[rgb(249,250,251)] text-[rgb(55,65,81)] hover:brightness-90 duration-300">Copy</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <a href="/quotes-api" target="_self">
+                <div class="p-4 flex flex-col gap-2 rounded-md
+                bg-[rgb(55,65,81)] hover:brightness-90 duration-300">
+                    <h2 class="text-3xl text-[rgb(249,250,251)]">Quotes API</h2>
+                    <p class="text-lg text-[rgb(191,219,254)]">Random quotes from Luqman's personal quote collection</p>
+                </div>
+                </a>
+            </div>
+        </main>
+    </body>
+</html>
+{{end}}

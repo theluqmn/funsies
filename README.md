@@ -14,6 +14,7 @@ A collection of projects made for fun!
 |API|Usage|Note|
 |---|-----|----|
 |Quote API|`/api/quotes?amount=1`|Get random quote(s) from my own personal quote collection. Amount query parameter is optional, the API returns all quotes if no amount is specified|
+|HTTP Bunnies|`/api/html-bunnies/:code`|Get bunny pictures for your HTML codes. Specify a valid HTTP
 
 ## Technicality
 

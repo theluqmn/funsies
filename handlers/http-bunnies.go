@@ -9,15 +9,15 @@ import (
 	"github.com/labstack/echo/v5"
 )
 
-type HTMLBunniesHandler struct{}
+type HTTPBunnyHandler struct{}
 
-func HTMLBunniesHandlerNew() *HTMLBunniesHandler {
-	return &HTMLBunniesHandler{}
+func HTTPBunnyHandlerNew() *HTTPBunnyHandler {
+	return &HTTPBunnyHandler{}
 }
 
-// GET /html-bunnies/:code
+// GET /http-bunnies/:code
 // returns corresponding HTML status bunny pictures
-func (h *HTMLBunniesHandler) HTMLBunnies100(c *echo.Context) error {
+func (h *HTTPBunnyHandler) HTTPBunnies(c *echo.Context) error {
 	supportedCodes := []string{
 		"100", "101", "102", "103",
 		"200", "201", "202", "203", "204", "205", "206", "207", "208", "214", "226",
@@ -28,5 +28,5 @@ func (h *HTMLBunniesHandler) HTMLBunnies100(c *echo.Context) error {
 		return echo.NewHTTPError(http.StatusNotFound, "bunny not found")
 	}
 
-	return c.File(fmt.Sprintf("assets/html-bunnies/%s.png", httpCode))
+	return c.File(fmt.Sprintf("assets/http-bunnies/%s.png", httpCode))
 }

@@ -15,28 +15,27 @@
                 <p class="text-2xl text-[rgb(62,71,87)]">
                     An API for random quotes on innovation, leadership, etc. from my own personal collection.
                     Optionally, you can add
-                    <span class="bg-[rgb(55,65,81)] text-[rgb(249,250,251)]">?amount=[int]</span>
+                    <span class="p-1 bg-[rgb(55,65,81)] text-[rgb(249,250,251)] text-xl rounded-md">?amount=[int]</span>
                     to limit how many quotes you want to get instead of receiving all. The order is random.
                 </p>
 
                 <div class="p-2 flex flex-row justify-between
                 bg-[rgb(55,65,81)] rounded-md">
-                    <p class="p-2 text-[rgb(249,250,251)] text-2xl">https://theluqmn.hackclub.app/funsies/api/quotes</p>
-                    <p class="p-2 text-2xl rounded-md
-                    bg-[rgb(249,250,251)] text-[rgb(55,65,81)] hover:brightness-90 duration-300">Copy</p>
+                    <p id="api-url" class="p-2 text-[rgb(249,250,251)] text-2xl">https://theluqmn.hackclub.app/funsies/api/quotes</p>
+                    <button id="copy-btn" type="button" class="p-2 text-2xl rounded-md
+                    bg-[rgb(249,250,251)] text-[rgb(55,65,81)] hover:brightness-90 duration-300 cursor-pointer">Copy</button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-4">
-                <a href="/quotes-api" target="_self">
-                <div class="p-4 flex flex-col gap-2 rounded-md
-                bg-[rgb(55,65,81)] hover:brightness-90 duration-300">
-                    <h2 class="text-3xl text-[rgb(249,250,251)]">Quotes API</h2>
-                    <p class="text-lg text-[rgb(191,219,254)]">Random quotes from Luqman's personal quote collection</p>
+            <section class="pb-16 flex flex-col gap-4">
+                <h2 class="text-3xl text-[rgb(55,65,81)] font-semibold">All Quotes</h2>
+                <div id="quotes-list" class="flex flex-col gap-4">
+                    <p class="text-lg text-[rgb(62,71,87)]">Loading quotes...</p>
                 </div>
-                </a>
-            </div>
+            </section>
         </main>
+
+        <script src="assets/js/quotes-api.js" defer></script>
     </body>
 </html>
 {{end}}

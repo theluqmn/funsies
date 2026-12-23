@@ -27,5 +27,5 @@ func (h *WebHandler) RenderIndex(c *echo.Context) error {
 func (h *WebHandler) RenderQuotes(c *echo.Context) error {
 	log.Printf("[%s] GET /", c.RealIP())
 
-	return c.Render(http.StatusOK, "index", map[string]any{})
+	return c.Render(http.StatusOK, "quotes", map[string]any{})
 }

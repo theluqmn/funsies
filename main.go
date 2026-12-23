@@ -31,6 +31,7 @@ func registerRoutes(db *sql.DB, e *echo.Echo) {
 	// handlers
 	webHandler := handlers.WebHandlerNew()
 	quoteHandler := handlers.QuoteHandlerNew(db)
+	htmlBunnyHandler := handlers.HTMLBunniesHandlerNew()
 
 	// HTML routes
 	e.GET("/", webHandler.RenderIndex)
@@ -40,6 +41,7 @@ func registerRoutes(db *sql.DB, e *echo.Echo) {
 	e.Static("/assets", "assets")
 	api := e.Group("/api")
 	api.GET("/quotes", quoteHandler.QuotesGet)
+	api.GET("/html-bunnies/:code", htmlBunnyHandler.HTMLBunnies100)
 }
 
 // initialisate database

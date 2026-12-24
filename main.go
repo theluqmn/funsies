@@ -7,13 +7,14 @@ import (
 	"fmt"
 	"html/template"
 	"io"
+	"net/http"
 	"os"
 	"time"
-	
+
 	"main/handlers"
 
-	_ "modernc.org/sqlite"
 	"github.com/labstack/echo/v5"
+	_ "modernc.org/sqlite"
 )
 
 //go:embed web
@@ -34,6 +35,10 @@ func registerRoutes(db *sql.DB, e *echo.Echo) {
 	httpBunniesHandler := handlers.HTTPBunnyHandlerNew()
 
 	// HTML routes
+	e.GET("", func(c *echo.Context) error {
+		return c.Redirect(http.StatusPermanentRedirect, "/")
+	})
+	
 	e.GET("/", webHandler.RenderIndex)
 	e.GET("/quotes-api", webHandler.RenderQuotesAPIPage)
 	e.GET("/http-bunnies", webHandler.RenderHTTPBunniesPage)

@@ -1,4 +1,4 @@
-const apiURL = "http://localhost:67/api/quotes"
+const apiURL = "https://theluqmn.hackclub.app/funsies/api/quotes"
 const quotesList = document.getElementById("quotes-list")
 const copyButton = document.getElementById("copy-btn")
 

@@ -1,4 +1,4 @@
-const baseApiUrl = "http://localhost:67/api/http-bunnies";
+const baseApiUrl = "https://theluqmn.hackclub.app/funsies/api/http-bunnies";
 const copyTemplateUrl = `${baseApiUrl}/:code`;
 const bunniesList = document.getElementById("bunnies-list");
 const copyButton = document.getElementById("copy-btn");

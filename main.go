@@ -36,6 +36,7 @@ func registerRoutes(db *sql.DB, e *echo.Echo) {
 	// HTML routes
 	e.GET("/", webHandler.RenderIndex)
 	e.GET("/quotes-api", webHandler.RenderQuotesAPIPage)
+	e.GET("/http-bunnies", webHandler.RenderHTTPBunniesPage)
 
 	// API routes
 	e.Static("/assets", "assets")

@@ -1,0 +1,41 @@
+{{define "http-bunnies"}}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>HTTP Bunnies - Luqman's Funsies</title>
+        {{template "_head" .}}
+    </head>
+    
+    <body class="bg-[rgb(249,250,251)] font-sans text-white">
+        {{template "_header" .}}
+        
+        <main class="flex flex-col gap-16 w-1/2 mx-auto p-2 font-sans">
+            <div class="pt-16 w-full flex flex-col gap-4">
+                <h1 class="text-7xl text-[rgb(55,65,81)] font-semibold">HTTP Bunnies</h1>
+                <p class="text-2xl text-[rgb(62,71,87)]">
+                    Pictures of bunnies for every single HTTP response status code!
+                    Replace code with your HTTP response code (eg: 100, 200, 404, etc.).
+                    Inspired by
+                    <a href="https://http.cat" class="underline">HTTP Cats</a>.
+                </p>
+
+                <div class="p-2 flex flex-row justify-between
+                bg-[rgb(55,65,81)] rounded-md">
+                    <p id="api-url" class="p-2 text-[rgb(249,250,251)] text-2xl">https://theluqmn.hackclub.app/funsies/api/http-bunnies/:code</p>
+                    <button id="copy-btn" type="button" class="p-2 text-2xl rounded-md
+                    bg-[rgb(249,250,251)] text-[rgb(55,65,81)] hover:brightness-90 duration-300 cursor-pointer">Copy</button>
+                </div>
+            </div>
+
+            <section class="pb-16 flex flex-col gap-4">
+                <h2 class="text-3xl text-[rgb(55,65,81)] font-semibold">All The Bunnies</h2>
+                <div id="bunnies-list" class="grid grid-cols-3 gap-4">
+                    <p class="text-lg text-[rgb(62,71,87)]">Loading HTTP Bunnies...</p>
+                </div>
+            </section>
+        </main>
+
+        <script src="assets/js/http-bunnies.js" defer></script>
+    </body>
+</html>
+{{end}}
